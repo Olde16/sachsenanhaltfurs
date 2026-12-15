@@ -1,83 +1,35 @@
 <!doctype html>
 <html lang="de">
-    <head>
-        <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta
-        name="description" content="Furry-Treffen, Stammtische, Furmeets und Community-Veranstaltungen in
-        Sachsen-Anhalt."><meta name="theme-color" content="#f7f9ff">
-        <title>
-            Veranstaltungen · Sachsen-Anhalt Furs
-        </title>
-        <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml"><link rel="stylesheet"
-        href="assets/css/style.css"><script src="assets/js/content.js" defer></script><script
-        src="assets/js/main.js" defer></script>
-    </head>
-    <body>
-        <a class="skip-link" href="#main">Zum Inhalt springen</a>
-        <header class="site-header">
-            <div class="container header-inner">
-                <a class="brand" href="index.html" aria-label="Sachsen-Anhalt Furs – Startseite"><span
-                class="brand-mark">✦</span><span>Sachsen-Anhalt <b>Furs</b></span></a>
-                <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">
-                    <span></span><span></span><span class="sr-only">Menü öffnen</span>
-                </button>
-                <nav class="main-nav" id="primary-nav" aria-label="Hauptnavigation">
-                    <a href="index.html">Startseite</a><a href="ueber-uns.html">Über uns</a><a
-                    href="gruppen.html">Gruppen &amp; Projekte</a><a
-                    href="veranstaltungen.html">Veranstaltungen</a><a href="regionen.html">Regionen</a><a
-                    href="mitmachen.html">Mitmachen</a>
-                </nav>
-            </div>
-        </header>
-        <main id="main">
-            <section class="page-hero">
-                <div class="container narrow">
-                    <span class="eyebrow">Zusammen statt allein</span>
-                    <h1>
-                        Treffen &amp; <span>Veranstaltungen.</span>
-                    </h1>
-                    <p class="hero-lead">
-                        Hier findest du Furmeets, Stammtische, Cons und weitere Veranstaltungen in
-                        Sachsen-Anhalt und Umgebung.
-                    </p>
-                </div>
-            </section>
-            <section class="section">
-                <div class="container">
-                    <div id="event-list" class="data-grid" aria-live="polite">
-                    </div>
-                    <div class="notice notice-info">
-                        <strong>Du kennst einen Termin?</strong>
-                        <p>
-                            Ergänze ihn in <code>assets/js/content.js</code> im Bereich <code>events</code>.
-                            Das Datum wird automatisch formatiert.
-                        </p>
-                    </div>
-                </div>
-            </section>
-        </main>
-        <footer class="site-footer">
-            <div class="container footer-grid">
-                <div>
-                    <a class="brand brand-footer" href="index.html"><span
-                    class="brand-mark">✦</span><span>Sachsen-Anhalt <b>Furs</b></span></a>
-                    <p>
-                        Ein Zuhause für die Furry-Community in Sachsen-Anhalt.
-                    </p>
-                </div>
-                <div>
-                    <strong>Entdecken</strong><a href="gruppen.html">Gruppen &amp; Projekte</a><a
-                    href="veranstaltungen.html">Veranstaltungen</a><a href="regionen.html">Regionen</a>
-                </div>
-                <div>
-                    <strong>Informationen</strong><a href="mitmachen.html">Mitmachen</a><a
-                    href="kontakt.html">Kontakt</a><a href="impressum.html">Impressum</a><a
-                    href="datenschutz.html">Datenschutz</a>
-                </div>
-            </div>
-            <div class="container footer-bottom">
-                <span>© <span data-year>2026</span> Sachsen-Anhalt Furs</span><span>Mit Herz für die Community.
-                ♡</span>
-            </div>
-        </footer>
-    </body>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Veranstaltungen · Sachsen-Anhalt Furs</title>
+    <link rel="icon" href="assets/img/favicon.svg">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <script src="assets/js/content.js" defer></script>
+    <script src="assets/js/main.js" defer></script>
+</head>
+<body>
+    <a class="skip" href="#main">Zum Inhalt springen</a>
+    <header>
+        <div class="wrap header">
+            <a class="brand" href="index.html"><span>✦</span> Sachsen-Anhalt Furs</a>
+            <nav aria-label="Hauptnavigation">
+                <a href="index.html">Startseite</a>
+                <a href="gruppen.html">Gruppen &amp; Projekte</a>
+                <a href="veranstaltungen.html" aria-current="page">Veranstaltungen</a>
+                <a href="beratung.html">Beratung &amp; Unterstützung</a>
+                <a href="ueber-uns.html">Über uns</a>
+                <a href="kontakt.html">Kontakt</a>
+            </nav>
+            <label class="theme">Design <select id="theme"><option value="system">System</option><option value="light">Hell</option><option value="dark">Dunkel</option></select></label>
+        </div>
+    </header>
+    <main id="main" class="wrap">
+        <section class="hero"><p class="kicker">Gemeinsam erleben</p><h1>Veranstaltungen</h1><p class="lead">Treffen, Cons und weitere Angebote mit Bezug zur Community.</p></section>
+        <section class="card"><label>Monat <input type="month" id="month"></label> <label>Kategorie <select id="event-category"><option value="">Alle Kategorien</option></select></label><div id="calendar"></div></section>
+        <section id="event-list" class="grid" aria-live="polite"><p>Aktuell sind keine Veranstaltungen veröffentlicht.</p></section><p><a href="kontakt.html#veranstaltungen">Veranstaltung einreichen →</a></p>
+    </main>
+    <footer><div class="wrap footer"><strong>Sachsen-Anhalt Furs</strong><span>Vielfalt verbindet.</span><a href="kontakt.html">Kontakt</a><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></div></footer>
+</body>
 </html>

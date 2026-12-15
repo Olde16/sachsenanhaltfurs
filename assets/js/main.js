@@ -1,269 +1,108 @@
-/*
- * HAUPTSKRIPT
- * ===========
- * Kümmert sich um Navigation und zeigt die Daten aus content.js an.
- * Die eigentlichen Inhalte werden in assets/js/content.js gepflegt.
- */
-
 (() => {
     "use strict";
-
-    // --------------------------------------------------
-    // MOBILE NAVIGATION
-    // --------------------------------------------------
-
-    function setupMobileNavigation() {
-        const toggle = document.querySelector(".nav-toggle");
-        const navigation = document.querySelector("#primary-nav");
-
-        if (!toggle || !navigation) {
-            return;
-        }
-
-        toggle.addEventListener("click", () => {
-            const isOpen = toggle.getAttribute("aria-expanded") !== "true";
-
-            toggle.setAttribute("aria-expanded", String(isOpen));
-            navigation.classList.toggle("is-open", isOpen);
+    const data = window.SAF_CONTENT;
+    const byId = (id) => document.getElementById(id);
+    const make = (tag, value, parent) => {
+        const node = document.createElement(tag);
+        node.textContent = value || "";
+        parent.append(node);
+        return node;
+    };
+    function link(parent, url, label) {
+        if (typeof url !== "string") return;
+        if (!/^https:\/\//i.test(url) && !/^profiles\/[a-z0-9-]+\.html$/.test(url)) return;
+        make("a", label, parent).href = url;
+    }
+    const theme = byId("theme");
+    function applyTheme(value) {
+        if (value === "dark" || value === "light") document.documentElement.dataset.theme = value;
+        else delete document.documentElement.dataset.theme;
+    }
+    try { theme.value = localStorage.getItem("saf-theme") || "system"; } catch {}
+    applyTheme(theme.value);
+    theme.addEventListener("change", () => {
+        applyTheme(theme.value);
+        try {
+            if (theme.value === "system") localStorage.removeItem("saf-theme");
+            else localStorage.setItem("saf-theme", theme.value);
+        } catch {}
+    });
+    function options(select, values) {
+        [...new Set(values.filter(Boolean))].sort().forEach((value) => {
+            make("option", value, select).value = value;
         });
-
-        navigation.addEventListener("click", (event) => {
-            if (!event.target.closest("a")) {
-                return;
+    }
+    function render(list, entries, event = false) {
+        list.replaceChildren();
+        if (!entries.length) make("p", "Aktuell sind keine passenden Einträge veröffentlicht.", list);
+        entries.forEach((entry) => {
+            const card = make("article", "", list);
+            card.className = "card";
+            make("h2", entry.name || entry.title, card);
+            if (event) make("p", [entry.date, entry.endDate, entry.organizer, entry.age].filter(Boolean).join(" · "), card);
+            make("p", [entry.category, entry.location || entry.region].filter(Boolean).join(" · "), card);
+            make("p", entry.description, card);
+            link(card, entry.link, "Weitere Informationen →");
+        });
+    }
+    if (byId("group-list")) {
+        const regions = ["Altmark", "Magdeburg", "Börde", "Harz", "Salzlandkreis", "Anhalt", "Mansfeld-Südharz", "Halle (Saale)", "Burgenlandkreis", "Landesweit", "Online"];
+        const region = byId("region");
+        const category = byId("category");
+        options(region, [...regions, ...data.groups.map((g) => g.region)]);
+        options(category, data.groups.map((g) => g.category));
+        const refresh = () => render(byId("group-list"), data.groups.filter((g) =>
+            (!region.value || g.region === region.value) && (!category.value || g.category === category.value)));
+        regions.forEach((name) => {
+            const button = make("button", name, byId("region-map"));
+            button.type = "button";
+            button.addEventListener("click", () => { region.value = name; refresh(); });
+        });
+        region.addEventListener("change", refresh);
+        category.addEventListener("change", refresh);
+        refresh();
+    }
+    if (byId("event-list")) {
+        const month = byId("month");
+        const category = byId("event-category");
+        const today = new Date();
+        const cutoff = new Date(today.getFullYear(), today.getMonth(), today.getDate() - 14);
+        const events = data.events.filter((e) => new Date((e.endDate || e.date) + "T23:59:59") >= cutoff)
+            .sort((a, b) => a.date.localeCompare(b.date));
+        month.value = today.getFullYear() + "-" + String(today.getMonth() + 1).padStart(2, "0");
+        options(category, events.map((e) => e.category));
+        function refresh() {
+            const filtered = events.filter((e) => !category.value || e.category === category.value);
+            const selected = filtered.filter((e) => !month.value || (e.date.slice(0, 7) <= month.value && (e.endDate || e.date).slice(0, 7) >= month.value));
+            render(byId("event-list"), selected, true);
+            const calendar = byId("calendar");
+            calendar.replaceChildren();
+            if (!month.value) return;
+            const [year, m] = month.value.split("-").map(Number);
+            const grid = make("div", "", calendar);
+            grid.className = "calendar";
+            ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"].forEach((d) => make("strong", d, grid));
+            for (let i = 0; i < (new Date(year, m - 1, 1).getDay() + 6) % 7; i++) make("span", "", grid);
+            for (let day = 1; day <= new Date(year, m, 0).getDate(); day++) {
+                const cell = make("span", String(day), grid);
+                const date = month.value + "-" + String(day).padStart(2, "0");
+                if (selected.some((e) => e.date <= date && (e.endDate || e.date) >= date)) {
+                    cell.className = "marked";
+                    cell.setAttribute("aria-label", day + ": Veranstaltung");
+                }
             }
-
-            toggle.setAttribute("aria-expanded", "false");
-            navigation.classList.remove("is-open");
+        }
+        month.addEventListener("change", refresh);
+        category.addEventListener("change", refresh);
+        refresh();
+    }
+    if (byId("supporters") && data.supporters.length) {
+        byId("supporters").hidden = false;
+        data.supporters.forEach((s) => {
+            const card = make("article", "", byId("supporter-list"));
+            card.className = "card";
+            make("h3", s.name, card);
+            link(card, s.link, "Website");
         });
     }
-
-    // --------------------------------------------------
-    // ALLGEMEINE HILFSFUNKTIONEN
-    // --------------------------------------------------
-
-    function escapeHtml(value = "") {
-        return String(value).replace(/[&<>"']/g, (character) => {
-            const replacements = {
-                "&": "&amp;",
-                "<": "&lt;",
-                ">": "&gt;",
-                '"': "&quot;",
-                "'": "&#039;"
-            };
-
-            return replacements[character];
-        });
-    }
-
-    function safeUrl(value = "") {
-        const url = String(value).trim();
-
-        if (/^https?:\/\//i.test(url) || /^mailto:/i.test(url)) {
-            return escapeHtml(url);
-        }
-
-        return "";
-    }
-
-    function formatDate(dateString) {
-        if (!dateString) {
-            return "";
-        }
-
-        const date = new Date(dateString + "T12:00:00");
-
-        if (Number.isNaN(date.getTime())) {
-            return escapeHtml(dateString);
-        }
-
-        return new Intl.DateTimeFormat("de-DE", {
-            day: "2-digit",
-            month: "long",
-            year: "numeric"
-        }).format(date);
-    }
-
-    function getContent() {
-        return window.SAF_CONTENT || {
-            groups: [],
-            events: [],
-            regions: [],
-            contact: {}
-        };
-    }
-
-    // --------------------------------------------------
-    // GRUPPEN UND PROJEKTE
-    // --------------------------------------------------
-
-    function renderGroups() {
-        const container = document.querySelector("#group-list");
-
-        if (!container) {
-            return;
-        }
-
-        const groups = getContent().groups || [];
-
-        if (groups.length === 0) {
-            container.innerHTML = `
-                <div class="empty-state">
-                    <span class="empty-icon">✿</span>
-                    <h2>Hier ist noch Platz für eure Gruppe.</h2>
-                    <p>Trage Gruppen und Projekte in der Datei
-                    <code>assets/js/content.js</code> ein.</p>
-                    <a class="button button-primary" href="mitmachen.html">
-                        So funktioniert's <span>→</span>
-                    </a>
-                </div>
-            `;
-            return;
-        }
-
-        container.innerHTML = groups.map((group) => {
-            const link = safeUrl(group.link);
-            const linkMarkup = link
-                ? `<a class="text-link" href="${link}" target="_blank" rel="noopener noreferrer">Website öffnen ↗</a>`
-                : "";
-
-            return `
-                <article class="data-card">
-                    <span class="data-card-category">${escapeHtml(group.category || "Community")}</span>
-                    <h2>${escapeHtml(group.name || "Ohne Namen")}</h2>
-                    <p class="data-card-location">⌖ ${escapeHtml(group.location || "Sachsen-Anhalt")}</p>
-                    <p>${escapeHtml(group.description || "")}</p>
-                    ${linkMarkup}
-                </article>
-            `;
-        }).join("");
-    }
-
-    // --------------------------------------------------
-    // VERANSTALTUNGEN
-    // --------------------------------------------------
-
-    function renderEvents() {
-        const container = document.querySelector("#event-list");
-
-        if (!container) {
-            return;
-        }
-
-        const events = getContent().events || [];
-
-        if (events.length === 0) {
-            container.innerHTML = `
-                <div class="empty-state">
-                    <span class="empty-icon">✧</span>
-                    <h2>Aktuell sind keine Termine eingetragen.</h2>
-                    <p>Neue Veranstaltungen kannst du in
-                    <code>assets/js/content.js</code> ergänzen.</p>
-                </div>
-            `;
-            return;
-        }
-
-        container.innerHTML = events.map((event) => {
-            const link = safeUrl(event.link);
-            const linkMarkup = link
-                ? `<a class="text-link" href="${link}" target="_blank" rel="noopener noreferrer">Details ansehen ↗</a>`
-                : "";
-
-            return `
-                <article class="data-card event-card">
-                    <span class="data-card-category">${escapeHtml(formatDate(event.date) || "Termin")}</span>
-                    <h2>${escapeHtml(event.title || "Veranstaltung")}</h2>
-                    <p class="data-card-location">⌖ ${escapeHtml(event.location || "Sachsen-Anhalt")}</p>
-                    <p>${escapeHtml(event.description || "")}</p>
-                    ${linkMarkup}
-                </article>
-            `;
-        }).join("");
-    }
-
-    // --------------------------------------------------
-    // REGIONEN
-    // --------------------------------------------------
-
-    function renderRegions() {
-        const container = document.querySelector("#region-list");
-
-        if (!container) {
-            return;
-        }
-
-        const regions = getContent().regions || [];
-
-        container.innerHTML = regions.map((region) => {
-            const color = ["blue", "pink", "green", "yellow", "lilac", "peach"]
-                .includes(region.color) ? region.color : "blue";
-
-            return `
-                <article class="region-card region-${color}">
-                    <span>${escapeHtml(region.subtitle || "Sachsen-Anhalt")}</span>
-                    <h2>${escapeHtml(region.name || "Region")}</h2>
-                    <p>${escapeHtml(region.description || "")}</p>
-                    <a href="gruppen.html">Gruppen entdecken ↗</a>
-                </article>
-            `;
-        }).join("");
-    }
-
-    // --------------------------------------------------
-    // KONTAKT
-    // --------------------------------------------------
-
-    function renderContact() {
-        const container = document.querySelector("#contact-email");
-
-        if (!container) {
-            return;
-        }
-
-        const email = String(getContent().contact?.email || "").trim();
-
-        if (!email) {
-            container.textContent = "E-Mail-Adresse wird ergänzt.";
-            return;
-        }
-
-        const link = document.createElement("a");
-        link.href = "mailto:" + email;
-        link.textContent = email;
-
-        container.replaceChildren(link);
-    }
-
-    // --------------------------------------------------
-    // FOOTER UND START
-    // --------------------------------------------------
-
-    function updateCopyrightYear() {
-        document.querySelectorAll("[data-year]").forEach((element) => {
-            element.textContent = String(new Date().getFullYear());
-        });
-    }
-
-    function markCurrentNavigationItem() {
-        const currentPage = location.pathname.split("/").pop() || "index.html";
-
-        document.querySelectorAll(".main-nav a").forEach((link) => {
-            if (link.getAttribute("href") === currentPage) {
-                link.setAttribute("aria-current", "page");
-            }
-        });
-    }
-
-    function init() {
-        setupMobileNavigation();
-        markCurrentNavigationItem();
-        updateCopyrightYear();
-
-        renderGroups();
-        renderEvents();
-        renderRegions();
-        renderContact();
-    }
-
-    document.addEventListener("DOMContentLoaded", init);
 })();
