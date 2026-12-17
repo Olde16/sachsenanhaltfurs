@@ -34,7 +34,7 @@
     }
     function render(list, entries, event = false) {
         list.replaceChildren();
-        if (!entries.length) make("p", "Aktuell sind keine passenden Einträge veröffentlicht.", list);
+        if (!entries.length) make("p", event ? "Keine Termine." : "Keine Einträge.", list);
         entries.forEach((entry) => {
             const card = make("article", "", list);
             card.className = "card";
@@ -59,8 +59,8 @@
             render(byId("group-list"), matching);
             if (!matching.length) {
                 byId("group-list").firstElementChild.textContent = region.value
-                    ? "Für " + region.value + " sind aktuell keine passenden Gruppen oder Projekte veröffentlicht."
-                    : "Aktuell sind keine passenden Gruppen oder Projekte veröffentlicht.";
+                    ? "Keine Einträge · " + region.value
+                    : "Keine Einträge.";
             }
             buttons.forEach((button) => {
                 button.setAttribute("aria-pressed", String(button.dataset.region === region.value));

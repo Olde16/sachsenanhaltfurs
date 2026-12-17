@@ -26,9 +26,15 @@
         </div>
     </header>
     <main id="main" class="wrap">
-        <section class="hero"><p class="kicker">Gemeinsam erleben</p><h1>Veranstaltungen</h1><p class="lead">Treffen, Cons und weitere Angebote mit Bezug zur Community.</p></section>
-        <section class="card"><label>Monat <input type="month" id="month"></label> <label>Kategorie <select id="event-category"><option value="">Alle Kategorien</option></select></label><div id="calendar"></div></section>
-        <section id="event-list" class="grid" aria-live="polite"><p>Aktuell sind keine Veranstaltungen veröffentlicht.</p></section><p><a href="kontakt.html#veranstaltungen">Veranstaltung einreichen →</a></p>
+        <section class="hero compact-hero"><h1>Veranstaltungen</h1><a class="button secondary" href="kontakt.html#veranstaltungen">Termin einreichen</a></section>
+        <section class="card calendar-panel">
+            <div class="filter-bar">
+                <label>Monat <input type="month" id="month"></label>
+                <label>Kategorie <select id="event-category"><option value="">Alle Kategorien</option></select></label>
+            </div>
+            <div id="calendar"></div>
+        </section>
+        <section id="event-list" class="grid" aria-live="polite"><p>Noch keine Termine.</p></section>
     </main>
     <footer><div class="wrap footer"><strong>Sachsen-Anhalt Furs</strong><span>Vielfalt verbindet.</span><a href="kontakt.html">Kontakt</a><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></div></footer>
 </body>

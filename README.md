@@ -105,3 +105,7 @@ Die Pflichtangaben oben sind redaktionelle Vorgaben, keine automatische Formular
 - Browser-, Mobil- und Barrierefreiheitstests durchführen.
 
 Keine Vereinsabfrage oder automatische Bereitstellung.
+
+## Gestaltungsprinzip
+
+Öffentliche Seiten verwenden prägnante Überschriften, visuelle Module und kurze, inhaltlich notwendige Texte. Technische Funktionsbeschreibungen gehören in diese Dokumentation, nicht auf die Website. Leere Listen und Filter bleiben sichtbar; nicht befüllte redaktionelle Bereiche werden nicht mit Ankündigungstexten aufgefüllt. Rechtliche Hinweise und Veröffentlichungsvoraussetzungen bleiben erhalten.

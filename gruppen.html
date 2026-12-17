@@ -26,12 +26,10 @@
         </div>
     </header>
     <main id="main" class="wrap">
-        <section class="hero"><p class="kicker">Community</p><h1>Gruppen &amp; Projekte</h1><p class="lead">Entdecke eigenständige Gruppen, Vereine und Initiativen mit Bezug zur regionalen Community.</p></section>
+        <section class="hero compact-hero"><h1>Gruppen &amp; Projekte</h1><a class="button secondary" href="kontakt.html#gruppen">Projekt einreichen</a></section>
         <section class="card">
             <h2>Regionen entdecken</h2>
-            <p>Entdecke die Regionen, in denen Gruppen und Projekte veröffentlicht werden können.
-                Auch Regionen ohne Einträge bleiben sichtbar.</p>
-            <p id="map-note">Schematische Regionsübersicht – keine exakten Grenzen oder privaten Standorte.</p>
+            <p id="map-note" class="map-caption">Schematische Regionsübersicht</p>
             <div id="region-map" class="region-map" role="group" aria-label="Region auswählen" aria-describedby="map-note">
                 <button type="button" data-region="" aria-pressed="true" disabled>Alle Regionen</button>
                 <button type="button" data-region="Altmark" aria-pressed="false" disabled>Altmark</button>
@@ -46,7 +44,7 @@
                 <button type="button" data-region="Landesweit" aria-pressed="false" disabled>Landesweit</button>
                 <button type="button" data-region="Online" aria-pressed="false" disabled>Online</button>
             </div>
-            <noscript><p>Die Regionsübersicht ist sichtbar. Zum Filtern wird JavaScript benötigt.</p></noscript>
+            <noscript><p>Filter benötigen JavaScript.</p></noscript>
             <label>Region
                 <select id="region"><option value="">Alle Regionen</option></select>
             </label>
@@ -54,8 +52,8 @@
                 <select id="category"><option value="">Alle Kategorien</option></select>
             </label>
         </section>
-        <section id="group-list" class="grid" aria-live="polite"><p>Aktuell sind keine Gruppen veröffentlicht.</p></section>
-        <p><a href="kontakt.html#gruppen">Gruppe oder Projekt einreichen →</a></p>
+        <section id="group-list" class="grid" aria-live="polite"><p>Noch keine Einträge.</p></section>
+
     </main>
     <footer><div class="wrap footer"><strong>Sachsen-Anhalt Furs</strong><span>Vielfalt verbindet.</span><a href="kontakt.html">Kontakt</a><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></div></footer>
 </body>
