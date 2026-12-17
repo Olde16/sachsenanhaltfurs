@@ -1,6 +1,6 @@
 (() => {
     "use strict";
-    const data = window.SAF_CONTENT;
+    const data = window.SAF_CONTENT || { groups: [], events: [], supporters: [] };
     const byId = (id) => document.getElementById(id);
     const make = (tag, value, parent) => {
         const node = document.createElement(tag);
@@ -46,17 +46,36 @@
         });
     }
     if (byId("group-list")) {
-        const regions = ["Altmark", "Magdeburg", "Börde", "Harz", "Salzlandkreis", "Anhalt", "Mansfeld-Südharz", "Halle (Saale)", "Burgenlandkreis", "Landesweit", "Online"];
+        const buttons = [...byId("region-map").querySelectorAll("[data-region]")];
+        const regions = buttons.map((button) => button.dataset.region).filter(Boolean);
         const region = byId("region");
         const category = byId("category");
         options(region, [...regions, ...data.groups.map((g) => g.region)]);
         options(category, data.groups.map((g) => g.category));
-        const refresh = () => render(byId("group-list"), data.groups.filter((g) =>
-            (!region.value || g.region === region.value) && (!category.value || g.category === category.value)));
-        regions.forEach((name) => {
-            const button = make("button", name, byId("region-map"));
-            button.type = "button";
-            button.addEventListener("click", () => { region.value = name; refresh(); });
+        function refresh() {
+            const matching = data.groups.filter((group) =>
+                (!region.value || group.region === region.value) &&
+                (!category.value || group.category === category.value));
+            render(byId("group-list"), matching);
+            if (!matching.length) {
+                byId("group-list").firstElementChild.textContent = region.value
+                    ? "Für " + region.value + " sind aktuell keine passenden Gruppen oder Projekte veröffentlicht."
+                    : "Aktuell sind keine passenden Gruppen oder Projekte veröffentlicht.";
+            }
+            buttons.forEach((button) => {
+                button.setAttribute("aria-pressed", String(button.dataset.region === region.value));
+            });
+        }
+        buttons.forEach((button) => {
+            const name = button.dataset.region;
+            const count = data.groups.filter((group) => !name || group.region === name).length;
+            const label = make("small", count + (count === 1 ? " Eintrag" : " Einträge"), button);
+            label.className = "region-count";
+            button.disabled = false;
+            button.addEventListener("click", () => {
+                region.value = name;
+                refresh();
+            });
         });
         region.addEventListener("change", refresh);
         category.addEventListener("change", refresh);

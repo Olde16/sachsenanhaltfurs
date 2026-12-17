@@ -27,7 +27,33 @@
     </header>
     <main id="main" class="wrap">
         <section class="hero"><p class="kicker">Community</p><h1>Gruppen &amp; Projekte</h1><p class="lead">Entdecke eigenständige Gruppen, Vereine und Initiativen mit Bezug zur regionalen Community.</p></section>
-        <section class="card"><h2>Regionen entdecken</h2><p> Schematische Orientierung – keine privaten Standorte.</p><div id="region-map" class="region-map"></div><label>Region <select id="region"><option value="">Alle Regionen</option></select></label> <label>Kategorie <select id="category"><option value="">Alle Kategorien</option></select></label></section>
+        <section class="card">
+            <h2>Regionen entdecken</h2>
+            <p>Entdecke die Regionen, in denen Gruppen und Projekte veröffentlicht werden können.
+                Auch Regionen ohne Einträge bleiben sichtbar.</p>
+            <p id="map-note">Schematische Regionsübersicht – keine exakten Grenzen oder privaten Standorte.</p>
+            <div id="region-map" class="region-map" role="group" aria-label="Region auswählen" aria-describedby="map-note">
+                <button type="button" data-region="" aria-pressed="true" disabled>Alle Regionen</button>
+                <button type="button" data-region="Altmark" aria-pressed="false" disabled>Altmark</button>
+                <button type="button" data-region="Magdeburg" aria-pressed="false" disabled>Magdeburg</button>
+                <button type="button" data-region="Börde" aria-pressed="false" disabled>Börde</button>
+                <button type="button" data-region="Harz" aria-pressed="false" disabled>Harz</button>
+                <button type="button" data-region="Salzlandkreis" aria-pressed="false" disabled>Salzlandkreis</button>
+                <button type="button" data-region="Anhalt" aria-pressed="false" disabled>Anhalt</button>
+                <button type="button" data-region="Mansfeld-Südharz" aria-pressed="false" disabled>Mansfeld-Südharz</button>
+                <button type="button" data-region="Halle (Saale)" aria-pressed="false" disabled>Halle (Saale)</button>
+                <button type="button" data-region="Burgenlandkreis" aria-pressed="false" disabled>Burgenlandkreis</button>
+                <button type="button" data-region="Landesweit" aria-pressed="false" disabled>Landesweit</button>
+                <button type="button" data-region="Online" aria-pressed="false" disabled>Online</button>
+            </div>
+            <noscript><p>Die Regionsübersicht ist sichtbar. Zum Filtern wird JavaScript benötigt.</p></noscript>
+            <label>Region
+                <select id="region"><option value="">Alle Regionen</option></select>
+            </label>
+            <label>Kategorie
+                <select id="category"><option value="">Alle Kategorien</option></select>
+            </label>
+        </section>
         <section id="group-list" class="grid" aria-live="polite"><p>Aktuell sind keine Gruppen veröffentlicht.</p></section>
         <p><a href="kontakt.html#gruppen">Gruppe oder Projekt einreichen →</a></p>
     </main>

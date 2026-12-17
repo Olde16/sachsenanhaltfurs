@@ -30,6 +30,8 @@ Alle Einträge stehen in `assets/js/content.js` in den Arrays `groups`, `events`
 
 Vordefinierte Regionen (Schreibweise exakt übernehmen): Altmark, Magdeburg, Börde, Harz, Salzlandkreis, Anhalt, Mansfeld-Südharz, Halle (Saale), Burgenlandkreis, Landesweit, Online.
 
+Die vordefinierte Regionsübersicht ist unabhängig von der Anzahl veröffentlichter Gruppen immer sichtbar, auch ohne JavaScript (dann ohne Filterfunktion und Eintragszahlen). Mit JavaScript werden die Eintragszahlen angezeigt; auch Regionen mit null Einträgen sind auswählbar. Die Übersicht ist schematisch und keine geografisch exakte Karte.
+
 Weitere Regionsnamen erscheinen im Auswahlfeld, jedoch nicht als eigene Schaltfläche in der schematischen Regionsübersicht. Derzeit ist pro Eintrag nur eine Region möglich. `location` dient der Anzeige, nicht der Filterung. Keine privaten Adressen eintragen.
 
 ### Veranstaltungen (`events`)
