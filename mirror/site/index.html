@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Linux-Mirror · Distributionen</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--mint:#99efd1;--line:#354c53;--dim:#b3c9cc}
+body{margin:0 auto;width:min(1030px,91%);background:#101d23;color:#f5faf8;font:16px/1.55 system-ui,sans-serif}
+a{color:var(--mint);text-underline-offset:4px}a:hover{color:white}
+header,footer,.row,nav{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header,footer{padding:22px 0;font-size:14px}
+header{border-bottom:1px solid var(--line);font-weight:650;letter-spacing:.04em}
+header span{display:flex;align-items:center;gap:12px}
+header i{width:24px;height:20px;transform:skew(-25deg);border-inline:6px solid var(--mint);background:linear-gradient(90deg,transparent 30%,var(--mint) 30% 70%,transparent 70%)}
+footer{border-top:1px solid var(--line);color:var(--dim);margin-top:54px}
+h1,h2{letter-spacing:-.04em;line-height:1.13}
+h1{font-size:clamp(34px,6vw,60px);margin:52px 0 28px}
+h2{font-size:clamp(30px,5vw,44px);margin:0}
+article{border:1px solid var(--line);background:#15272e;border-radius:16px;overflow:hidden;margin-bottom:24px}
+.top{padding:clamp(20px,4vw,40px);position:relative;isolation:isolate}
+.top:after{content:"";position:absolute;inset:0 0 0 54%;background:repeating-radial-gradient(ellipse at 74% 120%,transparent 0 12px,#76cbb3 13px 14px,transparent 15px 20px);mask-image:linear-gradient(90deg,transparent,#000);z-index:-1}
+p,dt{color:var(--dim)}p{max-width:52ch}
+.top p{margin:12px 0 25px;max-width:460px}
+.top nav{justify-content:flex-start;gap:18px}
+.btn{background:var(--mint);padding:11px 18px;font-weight:650;text-decoration:none;border-radius:6px;color:#0c2821}
+.btn:hover{background:white;color:#0c2821}
+dl{display:grid;grid-template-columns:1.5fr 1fr 1fr;margin:0;padding:24px clamp(20px,4vw,40px);gap:20px;background:#122229;border-block:1px solid var(--line)}
+dt{font-size:14px}dd{font-size:18px;font-weight:600;margin:4px 0 0;font-variant-numeric:tabular-nums}
+details{padding:20px clamp(20px,4vw,40px)}
+summary{cursor:pointer;color:var(--mint);font-weight:600}
+code,pre{color:var(--mint);overflow-wrap:anywhere;white-space:pre-wrap}
+pre{background:#0d191e;padding:15px;border-radius:6px}
+aside{color:#ffd799;margin-top:12px}
+@media(max-width:800px){.top:after{display:none}dl{grid-template-columns:1fr}h1{margin-top:32px}.top nav{font-size:15px}footer{margin-top:30px}}
+</style>
+</head>
+<body>
+<header><span><i aria-hidden="true"></i>Linux-Mirror</span><a href="#chimera">Chimera Linux ↓</a></header>
+<main>
+<h1>Distributionen</h1>
+<!-- Pro Distribution ein article mit eigenem Datenpfad und eigenen Links. -->
+<article id="chimera" data-status="/api/status.json">
+<div class="top">
+<h2>Chimera Linux</h2>
+<p>Eigenständige Linux-Distribution mit FreeBSD-Werkzeugen, LLVM und musl.</p>
+<nav aria-label="Downloads für Chimera Linux">
+<a class="btn" href="/chimera/">Verzeichnis öffnen →</a>
+<a href="/chimera/apk/">Pakete</a>
+<a href="/chimera/live/latest/">Live-Images</a>
+</nav>
+</div>
+<dl>
+<div><dt>Letzter erfolgreicher Abgleich</dt><dd data-sync>Keine Angabe</dd></div>
+<div><dt>Pakete (.apk)</dt><dd data-count>Keine Angabe</dd></div>
+<div><dt>Dateigröße gesamt</dt><dd data-size>Keine Angabe</dd></div>
+</dl>
+<details>
+<summary>Mirror in Chimera einrichten</summary>
+<aside>Lokale Vorschau · Diese Adresse erst nach der HTTPS-Freigabe verwenden.</aside>
+<p>Lege die Datei <code>/etc/apk/repositories.d/00-saf.list</code> mit dieser Zeile an.</p>
+<pre>set CHIMERA_REPO_URL=https://mirror.sachsen-anhalt-furs.de/chimera</pre>
+<p>Aktualisiere anschließend als root den Paketindex mit <code>apk update</code>.</p>
+<nav><a href="https://chimera-linux.org/docs/apk/mirrors">Chimera-Dokumentation ↗</a><a href="/api/status.json">Status als JSON</a></nav>
+</details>
+</article>
+</main>
+<footer><span>Sachsen-Anhalt Furs · Privater Mirror</span><nav><a href="/impressum.html">Impressum</a><a href="/datenschutz.html">Datenschutzerklärung</a></nav></footer>
+<script>
+document.querySelectorAll('article[data-status]').forEach(async card=>{
+ const set=(key,value)=>card.querySelector('[data-'+key+']').textContent=value;
+ try{
+  const response=await fetch(card.dataset.status,{cache:'no-store'});
+  if(!response.ok)throw Error();
+  const s=await response.json();
+  if(s.last_success && Number.isFinite(Date.parse(s.last_success)))
+    set('sync',new Date(s.last_success).toLocaleString('de-DE',{dateStyle:'medium',timeStyle:'short',timeZone:'Europe/Berlin'})+' (Berlin)');
+  if(Number.isFinite(s.packages))set('count',s.packages.toLocaleString('de-DE'));
+  if(Number.isFinite(s.bytes))set('size',(s.bytes/1e9).toLocaleString('de-DE',{maximumFractionDigits:1})+' GB');
+ }catch{set('sync','Status nicht abrufbar')}
+});
+</script>
+</body></html>
